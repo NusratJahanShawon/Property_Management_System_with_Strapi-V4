@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rental_applications",
+  "info": {
+    "singularName": "rental-application",
+    "pluralName": "rental-applications",
+    "displayName": "RentalApplication"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "application_date": {
+      "type": "date"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "property": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::property.property",
+      "inversedBy": "rental_applications"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "rental_applications"
+    }
+  }
+}

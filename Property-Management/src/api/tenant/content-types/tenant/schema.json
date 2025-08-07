@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tenants",
+  "info": {
+    "singularName": "tenant",
+    "pluralName": "tenants",
+    "displayName": "Tenant"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "rental_applications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::rental-application.rental-application",
+      "mappedBy": "tenant"
+    }
+  }
+}
